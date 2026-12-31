@@ -9,7 +9,7 @@
 [![WebGL 2](https://img.shields.io/badge/WebGL-2.0%20%2B%20CPU%20Fallback-orange)](#技术亮点与加载机制)
 [![No Build Required](https://img.shields.io/badge/Run-Zero%20Install-brightgreen)](#本地运行)
 
-**[▶ 立即在线漫游 / Live Interactive Preview](https://ripwheeler-max.github.io/childhood-home/)**
+**[▶ 立即在线预览 / Live Interactive Preview](https://ripwheeler-max.github.io/childhood-home/)**
 
 **[中文](#中文)** · **[English](#english)**
 
