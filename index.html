@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<title>童年的家 · 河南老院</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#272922">
+<meta name="description" content="穿过老铁门，走进记忆里河南老家的砖院、三间正房和通往房顶的水泥楼梯。">
+
+<link rel="preload" as="font" type="font/woff" crossorigin href="lib/home.woff">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="map" viewBox="0 0 24 24"><path d="m2.5 5 6-2 7 2 6-2v16l-6 2-7-2-6 2ZM8.5 3v16m7-14v16"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3.7-10-2v15q6-2 10 1 4-3 10-1V4q-6-1.7-10 2v14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="bird" viewBox="0 0 24 24"><path d="M2 8.5 12 3l10 5.5L12 14 2 8.5Zm.5 4L12 18l9.5-5.5m-19 4L12 22l9.5-5.5"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M3 15h6v6m12-6h-6v6"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2.5m0 17V23M1 12h2.5m17 0H23M4.22 4.22 6 6m12 12 1.78 1.78M4.22 19.78 6 18M18 6l1.78-1.78"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><path d="M17 8.5a10.5 5.5 0 1 1-10 0m5-4v10M8 5.5 12 2l4 3.5"/></symbol>
+</svg>
+<main id="stage" aria-label="河南老院三维漫游">
+ <img id="poster" alt="" draggable="false">
+ <canvas id="pano" tabindex="0" aria-label="老院全景，拖动可转动视角"></canvas>
+ <canvas id="three" tabindex="0" aria-label="老院三维视图，点地面行走，点门开关，拖动环顾"></canvas>
+ <div id="shade"></div><div id="fade"></div>
+</main>
+<header>
+ <div class="brand"><h1>童年的家<span>豫</span></h1><div class="sub"><svg><use href="#sun"/></svg>河南 · 2010 年前后</div></div>
+ <div class="actions">
+  <button id="air" title="俯瞰院子" aria-label="俯瞰院子"><svg><use href="#bird"/></svg><span>俯瞰</span></button>
+  <button id="layout" title="院落图" aria-label="打开院落图"><svg><use href="#map"/></svg><span>院落图</span></button>
+  <button id="info" class="round" title="记忆手札与操作说明" aria-label="记忆手札与操作说明"><svg><use href="#book"/></svg></button>
+ </div>
+</header>
+<button id="roof" hidden>盖上屋顶</button>
+<div id="explore">
+ <button id="pump" hidden>看压水井</button>
+ <button id="vehicle" hidden>看拖拉机</button>
+ <button id="take" hidden title="从大门走到水缸边"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5Z" fill="currentColor" stroke-linejoin="round"/></svg>回家试镜</button>
+ <button id="detailButton" hidden></button>
+ <button id="windowButton" hidden></button>
+ <button id="memory" hidden></button>
+ <button id="more" hidden></button>
+ <button id="extra" hidden></button>
+ <button id="closeup" hidden></button>
+ <button id="swing" hidden></button>
+ <button id="wicket" hidden></button>
+ <button id="hatch" hidden></button>
+ <button id="furniture" hidden></button>
+ <button id="action" hidden><svg viewBox="0 0 24 24"><path id="actionIcon"/></svg><span></span></button>
+ <button id="height" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="5" r="3"/><path d="M2 21v-5a6 6 0 0 1 12 0v5M19 3v18m-3-15 3-3 3 3m-6 12 3 3 3-3"/></svg><span>孩子视角</span></button>
+</div>
+<section id="player" hidden aria-label="回家试镜">
+ <div id="filmName">回家 <span>从大门到水缸边</span></div>
+ <div class="filmLine">
+  <button id="pauseTake" aria-label="暂停试镜"><svg viewBox="0 0 24 24"><path id="pauseGlyph" d="M7 5v14M17 5v14" stroke-width="4"/></svg></button>
+  <input id="scrub" type="range" min="0" max="34" value="0" step=".05" aria-label="试镜进度"/>
+  <span id="stamp">0:00 / 0:34</span>
+  <button id="endTake">退出试镜</button>
+ </div>
+</section>
+<div id="notice" role="status" hidden></div>
+<button id="compass" title="朝向正北" aria-label="朝向正北"><span id="dial">北<i></i><i></i></span></button>
+<div id="stick" hidden aria-label="拖动摇杆行走"><div class="track"><div id="grip"></div></div></div>
+<div id="utilities">
+ <button id="retry" hidden>重新加载</button>
+ <button id="clean" class="round" title="隐藏界面" aria-label="隐藏界面"><svg><use href="#eye"/></svg></button>
+ <button id="full" class="round" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+</div>
+<div id="loadLine" aria-hidden="true" hidden></div>
+<footer><div id="hint"><svg><use href="#turn"/></svg><span>点地面行走 · 点门开关</span></div><nav aria-label="切换位置" id="places"></nav></footer>
+<button id="restore" hidden class="round" aria-label="显示界面"><svg><use href="#eye"/></svg></button>
+<dialog id="planDialog" aria-labelledby="mapTitle">
+ <div class="heading"><h2 id="mapTitle">院落图</h2><button class="x" aria-label="关闭院落图"><svg><use href="#close"/></svg></button></div>
+ <div id="plan">
+  <svg viewBox="-6.63 -9.02 15.98 28.225">
+   <defs><pattern id="bricks" width=".52" height=".48" patternUnits="userSpaceOnUse"><path d="M0 0H.52M0 .24H.52M0 0V.24M.26 .24V.48" stroke="#cabea4" stroke-width=".021" fill="none"/></pattern></defs>
+   <rect x="-5.83" y="0" width="14.38" height="17.205" fill="url(#bricks)"/>
+   <path d="M3.68 8.5h4.87v8.705H-2.99V11.15h6.67Z" fill="#e0ddcf"/>
+   <path d="M-5.83-7.89V17.205H4.58M7.78 17.205h.77V-7.89" stroke="#615847" stroke-width=".145" fill="none"/>
+   <g fill="#eee6d3" stroke="#615847" stroke-width=".134">
+    <path d="M.46 0H-5.83v-7.89H8.55V0H2.26"/>
+    <path d="M-.85-7.89V-1.44m0 .96V0M3.567-7.89V-1.44m0 .96V0"/>
+    <path d="M3.28 3.4V2.26H8.55V8.38H3.28V4.36"/>
+    <path d="M-4.243 14.845h-1.593V17.205H-2.99V14.845h-.41" fill="#e5b39e"/>
+    <path d="M3.56 13.954V17.205H-2.99V11.15h6.55v1.91" fill="#e5e2d6"/>
+   </g>
+   <path d="M4.68 8.51h2.8M4.589 17.158H7.763" stroke="#ac503d" stroke-width=".136"/>
+   <path d="M5.425 17.158h.725m.05 0h.725" stroke="#f69d72" stroke-width=".12"/>
+   <path d="M-4.485 0h2.189M5.016 0h2.189M8.55 5.107v.446M-.420 11.15h1.042" stroke="#658e86" stroke-width=".127"/>
+   <g fill="#e7e1d1" stroke="#8a7f69" stroke-width=".041">
+    <path d="M4.13 17.39h.40v1.25h-.40ZM7.81 17.39h.40v1.25h-.40Z" fill="#bb7364"/>
+    <path d="M7.96 .42h.44v1.414h-.44Z" fill="#95734d"/>
+    <circle cx="-.568" cy="12.493" r=".96" fill="#dcb37c"/>
+    <path d="M-2.714 15.23h2v1.8h-2Z" fill="#c0b49d"/>
+    <circle cx="4.016" cy="2.97" r=".42" fill="#97b4b5" stroke="#976440" stroke-width=".108"/>
+    <path d="M4.6 2.43h2.75v.85H4.6ZM7.86 4.1h.55v1.59h-.55ZM8.03 6.05h.36v1.13h-.36Z" fill="#af8762"/>
+    <path d="M7.86 5.25h.29v.28h-.29Z" fill="#993b25"/>
+    <path d="M3.41 6.67h2.81v1.58H3.41Z" fill="#d2b394"/>
+    <circle cx="3.927" cy="7.71" r=".334" fill="#595348"/>
+    <circle cx="5.042" cy="7.71" r=".486" fill="#595348"/>
+    <g transform="translate(7.346 11.05)">
+     <path d="M-.36-1.5h.72v1.78h.25v1.11H-.61V.28h.25Z" fill="#a44231"/>
+     <path d="M-.72-1.43h.22v.72h-.22ZM.5-1.43h.22v.72H.5ZM-.94.2h.39v1.32h-.39ZM.55.2h.39v1.32H.55Z" fill="#383932"/>
+     <path d="M-.53-1.61H.53M-.26.755h.52" stroke="#675e52" stroke-width=".12"/>
+    </g>
+    <circle cx="-4.19" cy="9.36" r=".618" fill="#82c7aa" stroke="#218452" stroke-width=".08"/>
+    <path d="M-5.49 9.04h.687v.64h-.687Z" fill="#9c998b"/>
+    <path d="M-5.19 8.6v.76h.565" fill="none" stroke="#436e63" stroke-width=".086"/>
+    <g transform="translate(-1.15 11.15)">
+     <path d="M-4.55 0h1.1v2.38h1.61v1.195H-4.55Z"/>
+     <path d="M-4.55 0.17h1.1M-4.55 0.34h1.1M-4.55 0.51h1.1M-4.55 0.68h1.1M-4.55 0.85h1.1M-4.55 1.02h1.1M-4.55 1.19h1.1M-4.55 1.36h1.1M-4.55 1.53h1.1M-4.55 1.70h1.1M-4.55 1.87h1.1M-4.55 2.04h1.1M-4.55 2.21h1.1"/>
+     <path d="M-3.45 2.38v1.195m.28 0V2.38m.28 0v1.195m.28 0V2.38"/>
+     <path d="M-4.01 .18v2.77h2.632l-.33.2.33-.2-.33-.2" stroke-width=".066" fill="none"/>
+    </g>
+    <path d="M-5.78 0h9.45v1.12h-9.45Z M.175 1.12h2.37v.34H.175Z M.175 1.46h2.37v.34H.175Z"/>
+    <path d="M5.34 .38h2.56v1.52H5.34ZM5.34 .61l-1.1.525 1.1.517" fill="#9fbabb"/>
+    <path d="M-.65-6.85h.72v2.31h-.72ZM2.64-6.97h.7v.98h-.7ZM2.64-5.43h.7v.98h-.7Z" fill="#b56f57"/>
+    <path d="M-.844-7.759h4.408v.48H-.844Z" fill="#c58765"><title>堂屋北墙通长老电视柜</title></path>
+    <path d="M.957-6.418h.82v1.44h-.82" fill="#bed7d1"/>
+    <path d="M-3.781-7.746h2.788v2.411h-2.788ZM3.714-7.77h2.77v2.464h-2.77Z" fill="#e0d0b6"/>
+    <path d="M-1.83-7.53h.55v.90h-.55ZM-1.83-6.46h.55v.9h-.55ZM3.99-7.56h.59v.94h-.59ZM3.99-6.456h.59v.94h-.59Z" fill="#fffaef"/>
+    <path d="M7.31-5.64h1.1v4.72h-1.1ZM-5.706-5.052h.974v2.778h-.974Z" fill="#a9c9aa"/>
+    <path d="M7.51-4.187h.301v.746h-.301Z" fill="#434642"/>
+    <path d="M-4.101-.944h1.056v.52h-1.056Z" fill="#ad8662"/>
+    <path d="M-.554-7.699h3.828" stroke="#678fa9" stroke-width=".124"/>
+    <path d="M.554-.14l.36-.72M2.166-.14l-.12-.78M-.96-.55h-.8M3.69-.55h.8M3.12 3.447l-.174-.84M3.53 13.947h-.877M-3.41 14.845v.667" fill="none" stroke-width=".073"/>
+   </g>
+   <g id="pin"><path d="M0 0-.54-1.08Q0-1.52.54-1.08Z" fill="#b84429" fill-opacity=".31"/><circle r=".205" stroke="#fffaf2" stroke-width=".061" fill="#b43524"/></g>
+  </svg><div class="n">北</div>
+ </div><p class="caption">点选位置前往 · 上北下南</p>
+</dialog>
+<dialog id="memo" aria-labelledby="memoTitle">
+ <div class="heading"><h2 id="memoTitle">记忆手札</h2><button class="x" aria-label="关闭手札"><svg><use href="#close"/></svg></button></div>
+ <article>
+  <h3 id="here"></h3><p id="story"></p><p id="draft"></p><hr>
+  <h3>关于这座小院</h3>
+  <p>第十九版 · 2010 年前后。西边楼梯前有口压水井，井嘴下摆着装满水的绿色大盆。两扇小门在铁门正中合拢，门垛前一边一张长瓷砖凳，锁右边有一扇小窗。南墙外有棵柿子树，东墙外有棵大榆树。站在院里看，南北两边房檐一样高，三间北屋的灰瓦坡顶再往上高出一截。堂屋两扇木门对着开，上半截是窗纱，下半截是木板。院子和三间北屋铺红砖，南边门道和库房的地面是后来抹的水泥。</p>
+  <hr><h3>操作说明</h3>
+  <p id="instructions"></p>
+  <p>下方地点可以左右滑动。点「院落图」选位置，点「俯瞰」可以掀开或盖上屋顶。指南针让你面朝正北。</p>
+  <a href="home.glb?v=19" download="童年的家-2010年河南老院-含周边.glb">下载三维模型 <small>GLB · 含院外场景</small></a>
+ </article>
+</dialog>
+<noscript>请用支持 JavaScript 的浏览器打开老院。</noscript>
+<script type="module" src="app.js?v=19"></script>
+</body></html>
