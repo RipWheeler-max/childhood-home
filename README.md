@@ -1,7 +1,7 @@
 # 童年的家 · 河南老院 | Childhood Home
 
-**一座可以走进去的河南农村小院，时间停在 2010 年的夏天。**  
-*An interactive 3D rural courtyard in Henan, China — frozen in the summer of 2010.*
+**一座可以走进去的中原农村小院，时间停在 2010 年的夏天。**  
+*An interactive 3D rural courtyard in China's Central Plains — frozen in the summer of 2010.*
 
 [![Live Preview](https://img.shields.io/badge/Live%20Preview-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)](https://ripwheeler-max.github.io/childhood-home/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -21,7 +21,7 @@
 
 小时候从村路回家，先走一段缓坡，推开红铁门。穿过水泥门道，迎面是一幅迎客松瓷砖画。往西一拐，脚下从水泥地变成红砖，楼梯边的压水井和那只绿盆就到了眼前。
 
-这个项目试着把这条路留住。院子的格局、家具和日常物件来自口述记忆；具体尺寸、色彩和画中景物包含推测成分，欢迎把它当作一份可以自由走动、也可以拆开修改的三维场景。
+这个项目试着把这条路留住。原型来自 2010 年前后河南农村的口述记忆；这类红砖院、灰瓦正房、平顶偏房、红铁门、压水井与大灶台的格局，在中原及周边（河南、山东、河北、山西、皖北、苏北、陕西关中等黄淮/华北农村老院）也很常见。具体尺寸、色彩和画中景物包含推测成分，欢迎把它当作一份可以自由走动、也可以拆开修改的三维场景。
 
 > [在线预览](#在线预览与直达视角) · [实景截图](#实景截图) · [漫游指南](#漫游指南) · [本地运行](#本地运行) · [项目结构](#项目结构) · [改建指南](#改建自己的院子) · [从源码重建](#从源码重建) · [许可](#许可)
 
@@ -215,11 +215,11 @@ blender -b "tmp/童年的家-回家试镜.blend" --python-exit-code 1 --python t
 
 ## English
 
-*An interactive 3D recreation of a rural courtyard home in Henan, China — set in the summer of 2010.*
+*An interactive 3D recreation of a rural courtyard home in China's Central Plains — set in the summer of 2010.*
 
 Walking home from the village road, you climb a short slope and push open the rusted red iron gate. Past the concrete passage sits a tiled landscape mural of greeting pines. Turn west, the floor changes from concrete to red brick, and right beside the staircase stand the hand-pump well and a large green plastic basin filled with water.
 
-This project preserves that walk. The layout, furniture, and everyday objects come from spoken family memories; exact dimensions, colors, and painted scenery include educated estimates. Feel free to explore it in your browser or treat it as a modifiable 3D scene.
+This project preserves that walk. Modeled from spoken family memories of a c. 2010 courtyard in Henan, this style of red-brick yard, gray-tiled main house, walkable flat-roof side wing, red iron gate, hand-pump well, and brick twin-wok stove is also widely familiar across the Central Plains and neighboring northern China (Shandong, Hebei, Shanxi, northern Anhui, northern Jiangsu, and Shaanxi). Exact dimensions, colors, and painted scenery include educated estimates. Feel free to explore it in your browser or treat it as a modifiable 3D scene.
 
 > [Live Preview](#live-preview--direct-views) · [Gallery](#gallery) · [Controls](#controls--interaction) · [Run Locally](#run-locally) · [Project Structure](#project-structure) · [Customize](#customize-the-courtyard) · [Rebuild from Source](#rebuild-from-source) · [License](#license)
 
