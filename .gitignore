@@ -1,0 +1,10 @@
+node_modules/
+tmp/
+.sites-runtime/
+
+# Local credentials and temporary outputs
+.env
+.env.*
+*.blend1
+*.blend2
+.DS_Store
